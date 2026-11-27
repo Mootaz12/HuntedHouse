@@ -19,10 +19,19 @@ public class GameEnding : MonoBehaviour
     private VisualElement m_EndScreen;
     private VisualElement m_CaughtScreen;
 
+    private float m_Demo_GameTimer;
+    private bool m_Demo_GameTimerIsTicking;
+    private Label m_Demo_GameTimerLabel;
+
     void Start()
     {
         m_EndScreen = uiDocument.rootVisualElement.Q<VisualElement>("EndScreen");
         m_CaughtScreen = uiDocument.rootVisualElement.Q<VisualElement>("CaughtScreen");
+
+        m_Demo_GameTimerLabel = uiDocument.rootVisualElement.Q<Label>("TimerLabel");
+        m_Demo_GameTimer = 0.0f;
+        m_Demo_GameTimerIsTicking = true;
+        Demo_UpdateTimerLabel();
     }
 
     void OnTriggerEnter(Collider other)
@@ -40,6 +49,12 @@ public class GameEnding : MonoBehaviour
 
     void Update()
     {
+        if (m_Demo_GameTimerIsTicking)
+        {
+            m_Demo_GameTimer += Time.deltaTime;
+            Demo_UpdateTimerLabel();
+        }
+
         if (m_IsPlayerAtExit)
         {
             EndLevel(m_EndScreen, false, exitAudio);
@@ -52,6 +67,8 @@ public class GameEnding : MonoBehaviour
 
     void EndLevel(VisualElement element, bool doRestart, AudioSource audioSource)
     {
+        m_Demo_GameTimerIsTicking = false;
+
         if (!m_HasAudioPlayed)
         {
             audioSource.Play();
@@ -73,5 +90,10 @@ public class GameEnding : MonoBehaviour
                 Time.timeScale = 0;
             }
         }
+    }
+
+    void Demo_UpdateTimerLabel()
+    {
+        m_Demo_GameTimerLabel.text = m_Demo_GameTimer.ToString("0.00");
     }
 }
