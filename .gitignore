@@ -33,3 +33,5 @@ sysinfo.txt
 .idea/
 .DS_Store
 .remember/
+
+/[Bb]uilds/
